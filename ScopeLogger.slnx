@@ -7,5 +7,5 @@
     <File Path="README.md" />
     <File Path="REQUIREMENTS.md" />
   </Folder>
-  <Project Path="ScopeLogger/ScopeLogger.vcxproj" />
+  <Project Path="ScopeLogger/ScopeLogger.vcxproj" Id="395eb8a1-8cf6-4e12-ba29-60dbe4131262" />
 </Solution>
