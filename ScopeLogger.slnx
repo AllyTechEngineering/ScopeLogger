@@ -5,6 +5,7 @@
   </Configurations>
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
+    <File Path="REQUIREMENTS.md" />
   </Folder>
   <Project Path="ScopeLogger/ScopeLogger.vcxproj" />
 </Solution>
