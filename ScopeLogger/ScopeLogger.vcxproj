@@ -153,6 +153,7 @@
   <ItemGroup>
     <ClCompile Include="src\channel.cpp" />
     <ClCompile Include="src\console_logger.cpp" />
+    <ClCompile Include="src\csv_logger.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\scope.cpp" />
     <ClCompile Include="src\time_format.cpp" />
@@ -161,8 +162,10 @@
     <ClInclude Include="src\capture.h" />
     <ClInclude Include="src\channel.h" />
     <ClInclude Include="src\console_logger.h" />
+    <ClInclude Include="src\csv_logger.h" />
     <ClInclude Include="src\logger.h" />
     <ClInclude Include="src\reading.h" />
+    <ClInclude Include="src\report_error.h" />
     <ClInclude Include="src\scope.h" />
     <ClInclude Include="src\scope_error.h" />
     <ClInclude Include="src\time_format.h" />

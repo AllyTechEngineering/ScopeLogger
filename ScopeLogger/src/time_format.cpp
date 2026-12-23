@@ -4,9 +4,21 @@
 #include <format>
 #include <string>
 
+namespace {
+
+    // Converts to the laptop's time zone and drops fractions of a second.
+    auto ToLocalTime(std::chrono::system_clock::time_point time) {
+        return std::chrono::zoned_time(
+            std::chrono::current_zone(),
+            std::chrono::floor<std::chrono::seconds>(time));
+    }
+
+}  // namespace
+
 std::string FormatLocalTime(std::chrono::system_clock::time_point time) {
-    const auto whole_seconds = std::chrono::floor<std::chrono::seconds>(time);
-    const std::chrono::zoned_time local_time(std::chrono::current_zone(),
-        whole_seconds);
-    return std::format("{:%Y-%m-%d %H:%M:%S}", local_time);
+    return std::format("{:%Y-%m-%d %H:%M:%S}", ToLocalTime(time));
+}
+
+std::string FormatFileTime(std::chrono::system_clock::time_point time) {
+    return std::format("{:%Y-%m-%d_%H%M%S}", ToLocalTime(time));
 }
