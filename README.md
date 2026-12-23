@@ -28,6 +28,7 @@ In development. See [REQUIREMENTS.md](REQUIREMENTS.md) for the full specificatio
 - Windows 10 or 11 (64-bit)
 - Visual Studio Community with the "Desktop development with C++" workload
 - Hantek 6022BE with its driver and SDK
+- See [HARDWARE.md](HARDWARE.md) for the scope's limits and settings.
 
 ## Build and run
 

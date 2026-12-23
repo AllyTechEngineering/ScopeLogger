@@ -3,13 +3,10 @@
 
 #include <vector>
 
-#include "src/scope_settings.h"
-
-// Raw samples and the settings used to take them.
-
+// Raw samples from both channels, taken at the same time.
 struct Capture {
-	ScopeSettings settings;
-	std::vector<short> samples;  // raw channel 1 values
+	std::vector<short> channel_1;
+	std::vector<short> channel_2;
 };
 
 #endif  // SCOPELOGGER_SRC_CAPTURE_H_
