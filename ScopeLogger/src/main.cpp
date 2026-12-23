@@ -1,17 +1,15 @@
-#include <windows.h>
-
 #include <iostream>
-
-#include "hantek/HTMarch.h"
+#include <stdexcept>
+#include "src/scope.h"
 
 int main() {
-    short result = dsoOpenDevice(0);
-
-    if (result == 1) {
-        std::cout << "Connected to Hantek 6022BE\n";
+    try {
+        Scope scope;
+        std::cout << "Conntected to Hantek 6022BE\n";
     }
-    else {
-        std::cout << "Hantek 6022BE not found\n";
-    }
+    catch (const std::runtime_error& error) {
+        std::cout << "Error: " << error.what() << "\n";
+        return 1;
+}
     return 0;
 }
