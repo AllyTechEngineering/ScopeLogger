@@ -4,6 +4,7 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/Solution Items/">
+    <File Path="HARDWARE.md" />
     <File Path="README.md" />
     <File Path="REQUIREMENTS.md" />
   </Folder>
