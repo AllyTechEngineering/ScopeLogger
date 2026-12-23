@@ -26,5 +26,11 @@
     <ClInclude Include="src\scope.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\scope_settings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\capture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
