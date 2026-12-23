@@ -36,8 +36,8 @@ const Channel& Scope::channel_1() const { return channel_1_; }
 const Channel& Scope::channel_2() const { return channel_2_; }
 
 Capture Scope::TakeSamples() {
-    Capture capture{ std::vector<short>(kSampleCount),
-                    std::vector<short>(kSampleCount) };
+    Capture capture{ std::vector<short>(kSampleCount), std::vector<short>(kSampleCount) };
+
     ULONG trigger_point = 0;
 
     dsoSetVoltDIV(kDeviceIndex, 0, channel_1_.volt_div());
