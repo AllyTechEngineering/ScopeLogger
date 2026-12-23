@@ -38,5 +38,11 @@
     <ClInclude Include="src\scope_error.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\reading.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\logger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
