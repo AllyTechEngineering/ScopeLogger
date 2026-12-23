@@ -153,11 +153,13 @@
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\scope.cpp" />
+    <ClCompile Include="src\voltage_converter.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\capture.h" />
     <ClInclude Include="src\scope.h" />
     <ClInclude Include="src\scope_settings.h" />
+    <ClInclude Include="src\voltage_converter.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

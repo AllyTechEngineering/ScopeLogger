@@ -1,26 +1,26 @@
 #include <algorithm>
+#include <exception>
 #include <iostream>
-#include <stdexcept>
 
 #include "src/capture.h"
 #include "src/scope.h"
 #include "src/scope_settings.h"
+#include "src/voltage_converter.h"
 
 int main() {
     try {
         Scope scope;
-        std::cout << "Connected to Hantek 6022BE\n";
+        const VoltageConverter converter(1.0);
 
         const ScopeSettings settings;
         const Capture capture = scope.ReadSamples(settings);
 
-        const auto [lowest, highest] =
-            std::minmax_element(capture.samples.begin(), capture.samples.end());
-        std::cout << "Samples: " << capture.samples.size() << "\n";
-        std::cout << "Lowest:  " << *lowest << "\n";
-        std::cout << "Highest: " << *highest << "\n";
+        const short highest =
+            *std::max_element(capture.samples.begin(), capture.samples.end());
+        std::cout << "Highest: " << converter.ToVolts(highest, settings) << " V\n";
+        std::cout << "Average: " << converter.AverageVolts(capture) << " V\n";
     }
-    catch (const std::runtime_error& error) {
+    catch (const std::exception& error) {
         std::cout << "Error: " << error.what() << "\n";
         return 1;
     }
