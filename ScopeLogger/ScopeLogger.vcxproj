@@ -151,12 +151,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\channel.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\scope.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\capture.h" />
+    <ClInclude Include="src\channel.h" />
     <ClInclude Include="src\scope.h" />
+    <ClInclude Include="src\scope_error.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

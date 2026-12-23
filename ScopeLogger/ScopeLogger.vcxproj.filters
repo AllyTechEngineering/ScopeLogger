@@ -21,12 +21,21 @@
     <ClCompile Include="src\scope.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\channel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\scope.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\capture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\channel.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scope_error.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
