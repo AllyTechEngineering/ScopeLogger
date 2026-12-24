@@ -65,5 +65,8 @@
     <ClInclude Include="src\csv_logger.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\log_settings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

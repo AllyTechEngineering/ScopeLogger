@@ -164,6 +164,7 @@
     <ClInclude Include="src\console_logger.h" />
     <ClInclude Include="src\csv_logger.h" />
     <ClInclude Include="src\logger.h" />
+    <ClInclude Include="src\log_settings.h" />
     <ClInclude Include="src\reading.h" />
     <ClInclude Include="src\report_error.h" />
     <ClInclude Include="src\scope.h" />
