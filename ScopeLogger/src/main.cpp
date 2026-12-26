@@ -5,47 +5,61 @@
 #include <string>
 #include <vector>
 
-#include "src/capture.h"
 #include "src/channel.h"
 #include "src/console_logger.h"
 #include "src/csv_logger.h"
+#include "src/data_logger.h"
+#include "src/log_settings.h"
 #include "src/logger.h"
-#include "src/reading.h"
 #include "src/scope.h"
+#include "src/settings_file.h"
 #include "src/time_format.h"
+#include "src/user_prompt.h"
+
+namespace {
+
+    // Settings for a 0 to 5 V signal. See HARDWARE.md, section 3.
+    constexpr int kVoltDiv = 3;            // 200 mV per division
+    constexpr double kProbeFactor = 10.0;  // set the probe switch to 10X
+
+    // Creates the loggers that match the user's output choice.
+    std::vector<std::unique_ptr<Logger>> MakeLoggers(OutputChoice output) {
+        std::vector<std::unique_ptr<Logger>> loggers;
+        if (output != OutputChoice::kCsv) {
+            loggers.push_back(std::make_unique<ConsoleLogger>());
+        }
+        if (output != OutputChoice::kScreen) {
+            const auto now = std::chrono::system_clock::now();
+            const std::string file_name = FormatFileTime(now) + ".csv";
+            loggers.push_back(std::make_unique<CsvLogger>(file_name));
+            std::cout << "Saving to " << file_name << "\n";
+        }
+        return loggers;
+    }
+
+}  // namespace
 
 int main() {
     try {
-        const Channel channel_1(1, 5, 1.0);  // 1 V per division, 1X probe
-        const Channel channel_2(2, 5, 1.0);
-
+        const Channel channel_1(1, kVoltDiv, kProbeFactor);
+        const Channel channel_2(2, kVoltDiv, kProbeFactor);
         Scope scope(channel_1, channel_2);
         std::cout << "Connected to Hantek 6022BE\n";
 
-        const auto now = std::chrono::system_clock::now();
-        const std::string file_name = FormatFileTime(now) + ".csv";
-
-        std::vector<std::unique_ptr<Logger>> loggers;
-        loggers.push_back(std::make_unique<ConsoleLogger>());
-        loggers.push_back(std::make_unique<CsvLogger>(file_name));
-
-        const Capture capture = scope.TakeSamples();
-
-        Reading reading_1;
-        reading_1.time = now;
-        reading_1.channel = scope.channel_1().number();
-        reading_1.volts = scope.channel_1().AverageVolts(capture.channel_1);
-
-        Reading reading_2;
-        reading_2.time = now;
-        reading_2.channel = scope.channel_2().number();
-        reading_2.volts = scope.channel_2().AverageVolts(capture.channel_2);
-
-        for (const auto& logger : loggers) {
-            logger->Write(reading_1);
-            logger->Write(reading_2);
+        const SettingsFile settings_file("settings.txt");
+        const UserPrompt prompt(settings_file.Load());
+        const LogSettings settings = prompt.AskForSettings();
+        if (!settings_file.Save(settings)) {
+            std::cout << "Could not save settings.txt, so these choices won't be "
+                "remembered\n";
         }
-        std::cout << "Saved " << file_name << "\n";
+
+        const auto loggers = MakeLoggers(settings.output);
+        DataLogger data_logger(scope, prompt, settings, loggers);
+
+        std::cout << "Logging. Press Q to stop.\n";
+        const int readings_saved = data_logger.Run();
+        std::cout << "Finished. Readings logged: " << readings_saved << "\n";
     }
     catch (const std::exception& error) {
         std::cout << "Error: " << error.what() << "\n";
