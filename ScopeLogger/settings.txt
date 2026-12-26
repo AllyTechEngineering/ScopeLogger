@@ -1,0 +1,4 @@
+channels=both
+output=both
+logging_seconds=30
+seconds_between_readings=5

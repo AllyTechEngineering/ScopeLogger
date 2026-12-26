@@ -1,12 +1,12 @@
 # Software Requirements Specification: hc_scope_test
 
-**Version:** 1.0
-**Date:** 2026-12-22
+**Version:** 2.0
+**Date:** 2026-12-26
 
 ## 1 Introduction
 
-- **1.1 Purpose:** Log a slow 0 to 5 V DC voltage using a Hantek 6022BE oscilloscope and a C++ program with a clear object-oriented design.
-- **1.2 In scope:** A Windows console program, one scope, channel 1.
+- **1.1 Purpose:** Log two 0 to 5 V DC voltage analog sensor signals using a Hantek 6022BE oscilloscope.
+- **1.2 In scope:** A Windows console program, one scope, channels 1 and 2.
 - **1.3 Out of scope:** Graphical display, other scope models, precision calibration.
 
 ### 1.4 Conventions
@@ -18,9 +18,10 @@
 
 ## 2 Overall description
 
-- **2.1 User:** One person who can connect a probe and run a console program.
-- **2.2 Test signal:** A potentiometer on a +5 V DC development kit.
+- **2.1 User:** One person who can connect the probes and run a console program.
+- **2.2 Test signals:** Two typical analog sensors, each with a 0 to 5 V DC output.
 - **2.3 Constraint:** Hantek's library is 32-bit, so the program is built for x86.
+- **2.4 Operating condition:** Both probes are set to 10X.
 
 ## 3 Scope connection
 
@@ -33,33 +34,39 @@
 
 **Priority: High**
 
-- **4.1** The system shall take one reading from channel 1 every 1 second†.
-- **4.2** Each reading shall be the average of at least 1,000† samples.
+- **4.1** The system shall take one reading from each selected channel at the interval set by the user.
+- **4.2** Each reading shall be the average of at least 1,000 samples.
 - **4.3** The system shall convert each reading to volts.
-- **4.4** From 0.5 V to 4.5 V, each reading shall be within ±0.25 V† of a multimeter.
-- **4.5** When a sample is at the limit of the scope's range, the system shall mark the reading "OVER RANGE". *(Priority: Medium)*
-- **4.6** When a read fails, the system shall print an error and log no voltage for that reading.
+- **4.4** From 0.5 V to 4.5 V, each reading shall be within ±0.25 V of a multimeter.
+- **4.5** When a sample is at the limit of the scope's range, the system shall mark the reading "OVER RANGE". *(Priority: Low, not yet implemented)*
+- **4.6** When a read fails, the system shall print "Could not read from the scope", stop logging and keep the readings already saved.
 
 ## 5 Logging
 
 **Priority: High**
 
-- **5.1** The system shall print each reading's time and voltage to the console.
-- **5.2** The system shall save each reading's date, time and voltage as one row in a CSV file.
+- **5.1** When screen output is selected, the system shall print each reading's date, time, seconds since the start, channel and voltage.
+- **5.2** When CSV output is selected, the system shall save the same values as one row in a CSV file.
 - **5.3** The system shall show voltages with two decimal places. *(Priority: Medium)*
-- **5.4** When the CSV file cannot be opened, the system shall print an error and exit.
-- **5.5** The system shall stop logging and close the file when the user presses a key.
-- **5.6** The system shall let the user set the time between readings. *(Priority: Low)*
+- **5.4** When the CSV file cannot be created, the system shall print an error and exit.
+- **5.5** The system shall stop logging and close the file when the logging time ends or the user presses Q.
+- **5.6** The system shall let the user select the channels, the output, the logging time and the time between readings.
+- **5.7** When an answer is not a whole number in the allowed range, the system shall ask again.
+- **5.8** The system shall create a new CSV file for each run, named with the date and time.
+- **5.9** The system shall save the user's selections and offer them as the defaults on the next run. *(Priority: Medium)*
+- **5.10** When logging ends normally or by Q, the system shall print the number of readings logged.
 
 ## 6 Software design
 
 **Priority: High**
 
 - **6.1** Only the `Scope` class shall call Hantek's library.
-- **6.2** The data members of every class shall be private.
-- **6.3** `ConsoleLogger` and `CsvLogger` shall derive from an abstract `Logger` class.
-- **6.4** `CsvLogger` shall open its file in its constructor and close it in its destructor.
-- **6.5** `DataLogger` shall contain the scope and use loggers only through the `Logger` interface.
+- **6.2** The data members of every class shall be private. A `struct` that only carries values shall have public data members.
+- **6.3** `ConsoleLogger` and `CsvLogger` shall inherit from an abstract `Logger` class.
+- **6.4** `CsvLogger` shall open its file when it is created and close it when it is destroyed.
+- **6.5** `DataLogger` shall use the scope by reference, and use loggers only through the `Logger` interface.
+- **6.6** `Scope` shall contain two `Channel` objects, and each `Channel` shall convert its own samples to volts.
+- **6.7** `ScopeError` and `ReportError` shall inherit from `std::runtime_error`.
 
 ## 7 Safety
 
