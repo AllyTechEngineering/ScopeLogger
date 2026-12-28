@@ -5,7 +5,7 @@
 
 ## 1 Introduction
 
-- **1.1 Purpose:** Log two 0 to 5 V DC voltage analog sensor signals using a Hantek 6022BE oscilloscope.
+- **1.1 Purpose:** Log two analog sensor signals, 0-5 VDC range, using a Hantek 6022BE oscilloscope.
 - **1.2 In scope:** A Windows console program, one scope, channels 1 and 2.
 - **1.3 Out of scope:** Graphical display, other scope models, precision calibration.
 
