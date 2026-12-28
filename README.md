@@ -18,7 +18,7 @@ See [REQUIREMENTS.md](REQUIREMENTS.md) for the full specification.
 | Choose channels, output, logging time, and interval | Section 5 | Done |
 | Remember the last settings | Section 5 | Done |
 | Check accuracy against a multimeter | 4.4 | Done |
-| Mark over-range readings | 4.5 | Done |
+| Mark over-range readings | 4.5 | On Hold |
 
 ## How it works
 
